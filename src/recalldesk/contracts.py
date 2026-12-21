@@ -83,6 +83,12 @@ class ProductIn(BaseModel):
     productYear: str
     productMake: str
     productModel: str
+    manufacturer: str = ""
+
+
+# NHTSA test vehicles (year 9999, make "TBD") found attached to real complaints.
+# Only this exact manufacturer is dropped; any other bad product still quarantines the record.
+DEMO_MANUFACTURER = "ODI Demo Co"
 
 
 class ComplaintIn(BaseModel):
@@ -102,6 +108,14 @@ class ComplaintIn(BaseModel):
     @classmethod
     def _date(cls, value: str) -> date:
         return parse_date(value, day_first=False)
+
+    @field_validator("products")
+    @classmethod
+    def _drop_demo(cls, products: list[ProductIn]) -> list[ProductIn]:
+        real = [p for p in products if p.manufacturer != DEMO_MANUFACTURER]
+        if not real:
+            raise ValueError("only NHTSA demo products")
+        return real
 
     def key(self) -> str:
         return str(self.odi)

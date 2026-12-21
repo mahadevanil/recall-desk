@@ -48,6 +48,9 @@ def ingest(engine: sa.Engine, source, kind: str, vehicle: Vehicle) -> dict:
                     first_seen=db.now()))
                 tally["quarantined"] += 1
                 continue
+            # A record that failed under an older contract and passes now leaves quarantine.
+            # Matched by raw hash, so a record NHTSA has since edited is not matched.
+            conn.execute(db.quarantine.delete().where(db.quarantine.c.raw_hash == digest(raw)))
             old = conn.execute(
                 sa.select(table.c.content_hash).where(table.c[pk] == row[pk])).scalar()
             if old is None:

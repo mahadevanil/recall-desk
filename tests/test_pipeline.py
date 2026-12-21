@@ -9,7 +9,7 @@ from typer.testing import CliRunner
 
 from recalldesk import db
 from recalldesk.cli import app
-from recalldesk.contracts import parse_date
+from recalldesk.contracts import digest, parse_date
 from recalldesk.ingest import ingest, quarantine_summary
 from recalldesk.safety import redact
 from recalldesk.source import FixtureSource, NhtsaSource, SourceError
@@ -75,6 +75,41 @@ def test_quarantine_command_on_empty_database(tmp_path, monkeypatch):
     result = CliRunner().invoke(app, ["quarantine"])
     assert result.exit_code == 0, result.output
     assert "quarantine is empty" in result.output
+
+
+DEMO = {"type": "Vehicle", "productYear": "9999", "productMake": "TBD",
+        "productModel": "TBD", "manufacturer": "ODI Demo Co"}
+
+
+def new_complaint(products):
+    return dict(rows("complaint")[0], odiNumber=99000999, products=products)
+
+
+def test_demo_product_is_dropped_and_complaint_kept(engine):
+    raw = new_complaint(rows("complaint")[0]["products"] + [DEMO])
+    tally = ingest(engine, ListSource([raw]), "complaint", STRADA)
+    assert (tally["inserted"], tally["quarantined"]) == (1, 0)
+    with engine.connect() as conn:
+        links = conn.execute(sa.select(db.vehicles.c.make, db.vehicles.c.year)
+                             .where(db.vehicles.c.doc_id == "99000999")).all()
+    assert links == [("VELTRA", 2021)]
+
+
+def test_complaint_with_only_demo_products_stays_quarantined(engine):
+    tally = ingest(engine, ListSource([new_complaint([DEMO])]), "complaint", STRADA)
+    assert (tally["inserted"], tally["quarantined"]) == (0, 1)
+
+
+def test_record_leaves_quarantine_once_contract_accepts_it(engine):
+    raw = new_complaint(rows("complaint")[0]["products"] + [DEMO])
+    with engine.begin() as conn:   # as the old contract left it
+        db.insert_once(conn, db.quarantine, dict(
+            raw_hash=digest(raw), kind="complaint", reason="year: old rule",
+            raw={}, first_seen=db.now()))
+    before = count(engine, db.quarantine)
+    assert ingest(engine, ListSource([raw]), "complaint", STRADA)["inserted"] == 1
+    assert count(engine, db.quarantine) == before - 1
+    assert "year: old rule" not in [reason for _, reason, _ in quarantine_summary(engine)]
 
 
 def test_one_campaign_can_cover_two_vehicles(engine):
