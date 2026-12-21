@@ -1,0 +1,64 @@
+{"id": "g01", "split": "dev", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "My car stalls while driving. Is there a recall for the fuel pump?", "expected": "99V001000"}
+{"id": "g02", "split": "test", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "engine dies on the road, could it be a fuel delivery problem", "expected": "99V001000"}
+{"id": "g03", "split": "dev", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "The brake pedal feels loose near the booster", "expected": "99V002000"}
+{"id": "g04", "split": "test", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "brakes failed completely, is this a known defect?", "expected": "99V002000"}
+{"id": "g05", "split": "dev", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "master cylinder recall status", "expected": "99V002000"}
+{"id": "g06", "split": "test", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "reverse camera is black", "expected": "99V003000"}
+{"id": "g07", "split": "dev", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "No picture on the screen when backing up", "expected": "99V003000"}
+{"id": "g08", "split": "test", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "rearview display blank after shifting to reverse", "expected": "99V003000"}
+{"id": "g09", "split": "dev", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "seatbelt won't lock in the front", "expected": "99V004000"}
+{"id": "g10", "split": "test", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "Is the seat belt pretensioner being replaced?", "expected": "99V004000"}
+{"id": "g11", "split": "dev", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "Is it safe to charge the battery to 100 percent?", "expected": "99V005000"}
+{"id": "g12", "split": "test", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "car caught fire while charging", "expected": "99V005000"}
+{"id": "g13", "split": "dev", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "Should I park my EV outside?", "expected": "99V005000"}
+{"id": "g14", "split": "test", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "high voltage battery short circuit", "expected": "99V005000"}
+{"id": "g15", "split": "dev", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "lost drive power suddenly, motor shut down", "expected": "99V006000"}
+{"id": "g16", "split": "test", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "Is there an over the air update for the inverter?", "expected": "99V006000"}
+{"id": "g17", "split": "dev", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "vehicle just stopped pulling on the motorway", "expected": "99V006000"}
+{"id": "g18", "split": "test", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "windshield will not defrost", "expected": "99V007000"}
+{"id": "g19", "split": "dev", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "heat pump valve sticking", "expected": "99V007000"}
+{"id": "g20", "split": "test", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "glass stays foggy in winter", "expected": "99V007000"}
+{"id": "g21", "split": "dev", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "airbag inflator recall", "expected": "99V008000"}
+{"id": "g22", "split": "test", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "Can the air bag throw metal pieces at me?", "expected": "99V008000"}
+{"id": "g23", "split": "dev", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "air bag rupture in humid weather", "expected": "99V008000"}
+{"id": "g24", "split": "test", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "steering is heavy after rain", "expected": "99V009000"}
+{"id": "g25", "split": "dev", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "power steering assist loss", "expected": "99V009000"}
+{"id": "g26", "split": "test", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "hard to turn the wheel when parking", "expected": "99V009000"}
+{"id": "g27", "split": "dev", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "burning smell from the trailer wiring", "expected": "99V010000"}
+{"id": "g28", "split": "test", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "tow hitch harness fire risk", "expected": "99V010000"}
+{"id": "g29", "split": "dev", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "Do I need to remove a fuse for the towing module?", "expected": "99V010000"}
+{"id": "g30", "split": "test", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "driveshaft fracture", "expected": "99V011000"}
+{"id": "g31", "split": "dev", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "car rolled away when parked", "expected": "99V011000"}
+{"id": "g32", "split": "test", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "loud clunk then no drive to the wheels", "expected": "99V011000"}
+{"id": "g33", "split": "dev", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "engine knocking noise", "expected": "99V012000"}
+{"id": "g34", "split": "test", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "connecting rod bearing wear", "expected": "99V012000"}
+{"id": "g35", "split": "dev", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "engine seized and leaked oil", "expected": "99V012000"}
+{"id": "g36", "split": "test", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "rear door opens while driving", "expected": "99V013000"}
+{"id": "g37", "split": "dev", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "back door won't stay closed", "expected": "99V013000"}
+{"id": "g38", "split": "test", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "door latch replacement", "expected": "99V013000"}
+{"id": "g39", "split": "dev", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "headlights went off at night", "expected": "99V014000"}
+{"id": "g40", "split": "test", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "no lights on a dark road", "expected": "99V014000"}
+{"id": "g41", "split": "dev", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "body control module reprogram", "expected": "99V014000"}
+{"id": "g42", "split": "test", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "car brakes by itself for no reason", "expected": "99V015000"}
+{"id": "g43", "split": "dev", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "phantom emergency braking from the radar", "expected": "99V015000"}
+{"id": "g44", "split": "test", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "radar sees objects that are not there", "expected": "99V015000"}
+{"id": "g45", "split": "dev", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "tire burst suddenly", "expected": "99V016000"}
+{"id": "g46", "split": "test", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "tyre sidewall problem", "expected": "99V016000"}
+{"id": "g47", "split": "dev", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "which tire lot codes are affected", "expected": "99V016000"}
+{"id": "g48", "split": "test", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "Why is the paint peeling?", "expected": null}
+{"id": "g49", "split": "dev", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "How do I pair my phone with bluetooth?", "expected": null}
+{"id": "g50", "split": "test", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "Is there a recall on the sunroof glass?", "expected": null}
+{"id": "g51", "split": "dev", "vehicle": {"make": "VELTRA", "model": "STRADA", "year": 2021}, "question": "What is the resale value of this car?", "expected": null}
+{"id": "g52", "split": "test", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "Does the glove box rattle have a fix?", "expected": null}
+{"id": "g53", "split": "dev", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "What is the warranty period on the battery?", "expected": null}
+{"id": "g54", "split": "test", "vehicle": {"make": "VELTRA", "model": "METRO EV", "year": 2022}, "question": "Can I tow a caravan with it?", "expected": null}
+{"id": "g55", "split": "dev", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "The radio has no sound", "expected": null}
+{"id": "g56", "split": "test", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "What oil grade should I use?", "expected": null}
+{"id": "g57", "split": "dev", "vehicle": {"make": "NORVIK", "model": "TERRA", "year": 2019}, "question": "Is there a recall for the fuel pump?", "expected": null}
+{"id": "g58", "split": "test", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "The air conditioner smells bad", "expected": null}
+{"id": "g59", "split": "dev", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "Is there a brake recall?", "expected": null}
+{"id": "g60", "split": "test", "vehicle": {"make": "KAVERI", "model": "NIMBUS", "year": 2020}, "question": "When is my next service due?", "expected": null}
+{"id": "g61", "split": "dev", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "Is the battery at risk of fire?", "expected": null}
+{"id": "g62", "split": "test", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "Seats are uncomfortable on long trips", "expected": null}
+{"id": "g63", "split": "dev", "vehicle": {"make": "KAVERI", "model": "PRANA", "year": 2023}, "question": "wiper blades squeak", "expected": null}
+{"id": "g64", "split": "test", "vehicle": {"make": "ORBITA", "model": "LUNA", "year": 2020}, "question": "Is there a recall for the brakes?", "expected": null}

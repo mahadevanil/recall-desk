@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_PASSWORD: ci-only}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - name: Tests on SQLite
+        run: pytest -q
+      - name: Tests on Postgres
+        run: pytest -q
+        env:
+          TEST_POSTGRES_URL: postgresql://postgres:ci-only@localhost:5432/postgres
+      - name: Answer quality gate
+        run: recalldesk ingest && recalldesk eval --split test
+      - run: docker build -t recall-desk .

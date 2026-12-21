@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Recall Desk</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#17212b;--mute:#5b6875;--line:#d5dce2;--bg:#f3f5f7;--card:#fff;--go:#0b5cad;--warn:#9a3412;--warnbg:#fff1e6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 12px}
+main{max-width:1100px;margin:20px auto;padding:0 16px;display:grid;gap:16px;grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:12px}header label{color:#cfd8e0;margin:0}
+select,textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid #9aa7b3;border-radius:6px;margin-top:4px;background:#fff;color:var(--ink)}
+header select{width:auto;display:inline-block;margin:0 0 0 8px;padding:5px}
+button{font:inherit;font-weight:600;padding:9px 14px;border-radius:6px;border:1px solid var(--go);background:var(--go);color:#fff;cursor:pointer;margin:0 8px 8px 0}
+button.alt{background:#fff;color:var(--go)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+.warn{background:var(--warnbg);color:var(--warn);padding:10px 12px;border-radius:6px;margin:10px 0;font-weight:600}
+.item{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.mute{color:var(--mute);font-size:14px}
+</style></head><body>
+<header><h1>Recall Desk</h1><label>Signed in as<select id="who">
+<option value="demo-agent-key">Asha, agent</option><option value="demo-reviewer-key">Ravi, reviewer</option></select></label></header>
+<main><section><h2>Customer question</h2>
+<label>Vehicle<select id="vehicle"></select></label>
+<label>What the customer said<textarea id="q" rows="3">My car stalls while driving. Is there a recall for the fuel pump?</textarea></label>
+<button id="ask">Find recalls</button><button id="open" class="alt">Open a case</button>
+<div id="out" aria-live="polite"></div></section>
+<section><h2>Cases</h2><div id="cases" aria-live="polite"></div></section></main>
+<script>
+const $=id=>document.getElementById(id);let cars=[];
+// Text is always set with textContent, so stored complaint text can never run as HTML.
+const el=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text||'';if(cls)n.className=cls;return n};
+async function api(path,body){
+  const r=await fetch(path,{method:body?'POST':'GET',headers:{'x-api-key':$('who').value,'content-type':'application/json'},body:body&&JSON.stringify(body)});
+  const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:'Check the question and try again.');return d}
+async function act(button,work){button.disabled=true;try{await work()}catch(e){$('out').replaceChildren(el('p',e.message,'warn'))}finally{button.disabled=false}}
+function showAnswer(a){
+  const box=$('out');box.replaceChildren();
+  if(a.urgent)box.append(el('p','Possible safety emergency. Tell the customer to stop driving and open a case.','warn'));
+  a.warnings.forEach(w=>box.append(el('p',w,'warn')));
+  if(a.abstained)box.append(el('p',a.text));
+  a.claims.forEach(c=>{const p=el('p',c.text+' ');p.append(el('strong','['+c.citations.join(', ')+']'));box.append(p)});
+  if(a.similar_complaints.length){box.append(el('h2','Similar owner reports (unverified)'));
+    a.similar_complaints.forEach(c=>box.append(el('p',c.summary,'mute')))}}
+const names={book_recall_repair:'Book recall repair',escalate_safety:'Escalate to safety team',manual_review:'Send to manual review'};
+async function loadCases(){
+  const rows=await api('/cases');const box=$('cases');box.replaceChildren();
+  if(!rows.length)box.append(el('p','No cases yet. Open one from a customer question.','mute'));
+  rows.forEach(c=>{const d=el('div','','item');d.append(el('div',`${c.year} ${c.make} ${c.model} · ${c.status}`,'mute'),el('div',c.message));
+    if(c.proposal){d.append(el('strong',`${names[c.proposal.type]} (${c.proposal.risk} risk)`),el('p',c.proposal.reply,'mute'));
+      if(c.proposal.flagged)d.append(el('p','This message tries to give the system instructions. Read it closely.','warn'))}
+    if(c.status==='pending'&&$('who').value==='demo-reviewer-key')for(const [v,t] of [['approve','Approve'],['reject','Reject']]){
+      const b=el('button',t,v==='reject'?'alt':'');b.onclick=()=>act(b,async()=>{await api(`/cases/${c.id}/decision`,{verdict:v});await loadCases()});d.append(b)}
+    box.append(d)})}
+const input=key=>({vehicle:cars[$('vehicle').value],[key]:$('q').value});
+$('ask').onclick=e=>act(e.target,async()=>showAnswer(await api('/ask',input('question'))));
+$('open').onclick=e=>act(e.target,async()=>{await api('/cases',input('message'));await loadCases();$('out').replaceChildren(el('p','Case opened. A reviewer must approve the action.'))});
+$('who').onchange=()=>act($('who'),loadCases);
+act($('ask'),async()=>{cars=await api('/vehicles');cars.forEach((c,i)=>{const o=el('option',`${c.year} ${c.make} ${c.model}`);o.value=i;$('vehicle').append(o)});
+  const s=cars.findIndex(c=>c.model==='STRADA');if(s>0)$('vehicle').value=s;await loadCases()});
+</script></body></html>

@@ -1,0 +1,27 @@
+[
+ {
+  "make": "VELTRA",
+  "model": "STRADA",
+  "year": 2021
+ },
+ {
+  "make": "VELTRA",
+  "model": "METRO EV",
+  "year": 2022
+ },
+ {
+  "make": "NORVIK",
+  "model": "TERRA",
+  "year": 2019
+ },
+ {
+  "make": "KAVERI",
+  "model": "NIMBUS",
+  "year": 2020
+ },
+ {
+  "make": "KAVERI",
+  "model": "PRANA",
+  "year": 2023
+ }
+]

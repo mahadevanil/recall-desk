@@ -1,0 +1,7 @@
+{
+  "recall_at_3": {"min": 0.95},
+  "correct_answer_rate": {"min": 0.65},
+  "correct_abstain_rate": {"min": 0.95},
+  "wrong_answer_rate": {"max": 0.05},
+  "valid_citation_rate": {"min": 1.0}
+}
