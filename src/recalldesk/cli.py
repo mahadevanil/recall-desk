@@ -1,4 +1,4 @@
-"""Command line: recalldesk ingest | ask | eval | serve"""
+"""Command line: recalldesk ingest | quarantine | ask | eval | serve"""
 import json
 from pathlib import Path
 
@@ -10,6 +10,7 @@ from .config import load
 from .contracts import Vehicle
 from .evaluate import evaluate, gate
 from .ingest import ingest as run_ingest
+from .ingest import quarantine_summary
 from .source import FixtureSource, NhtsaSource, SourceError
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -40,6 +41,18 @@ def ingest(vehicle: list[str] = typer.Option([], help="MAKE:MODEL:YEAR, repeatab
                 typer.echo(f"{target.year} {target.make} {target.model} {kind}: {error}", err=True)
     if failed:
         raise typer.Exit(1)
+
+
+@app.command()
+def quarantine() -> None:
+    """Count quarantined records by kind and reason, most common first."""
+    rows = quarantine_summary(db.connect(load().database_url))
+    if not rows:
+        typer.echo("quarantine is empty")
+        return
+    typer.echo(f"{'kind':<10} {'count':>5}  reason")
+    for kind, reason, count in rows:
+        typer.echo(f"{kind:<10} {count:>5}  {reason}")
 
 
 @app.command()

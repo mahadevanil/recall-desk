@@ -17,6 +17,17 @@ def _reason(error: ValidationError) -> str:
     return "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors())
 
 
+def quarantine_summary(engine: sa.Engine) -> list[tuple[str, str, int]]:
+    """(kind, reason, count) for quarantined rows, most common first."""
+    q = db.quarantine.c
+    n = sa.func.count().label("n")
+    query = (sa.select(q.kind, q.reason, n).group_by(q.kind, q.reason)
+             # kind and reason break ties, so SQLite and Postgres return the same order.
+             .order_by(sa.desc(n), q.kind, q.reason))
+    with engine.connect() as conn:
+        return [tuple(row) for row in conn.execute(query)]
+
+
 def ingest(engine: sa.Engine, source, kind: str, vehicle: Vehicle) -> dict:
     """Fetch, validate, upsert and reconcile one vehicle in a single transaction."""
     raw_rows = source.fetch(kind, vehicle)

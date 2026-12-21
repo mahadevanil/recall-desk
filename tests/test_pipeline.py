@@ -5,10 +5,12 @@ import httpx
 import pytest
 import sqlalchemy as sa
 from conftest import ROOT, STRADA, TERRA
+from typer.testing import CliRunner
 
 from recalldesk import db
+from recalldesk.cli import app
 from recalldesk.contracts import parse_date
-from recalldesk.ingest import ingest
+from recalldesk.ingest import ingest, quarantine_summary
 from recalldesk.safety import redact
 from recalldesk.source import FixtureSource, NhtsaSource, SourceError
 
@@ -48,6 +50,31 @@ def test_missing_field_is_quarantined_not_fatal(engine):
     broken = {k: v for k, v in rows("recall")[0].items() if k != "Remedy"}
     tally = ingest(engine, ListSource([broken, rows("recall")[1]]), "recall", STRADA)
     assert (tally["quarantined"], tally["unchanged"]) == (1, 1)
+
+
+def test_quarantine_summary_counts_most_common_first(engine):
+    # The fixtures quarantine 4 records, each for a different reason. Add 2 that share one.
+    broken = [{k: v for k, v in row.items() if k != "Remedy"} for row in rows("recall")[:2]]
+    ingest(engine, ListSource(broken), "recall", STRADA)
+    summary = quarantine_summary(engine)
+    assert summary[0] == ("recall", "Remedy: Field required", 2)
+    assert [n for _, _, n in summary[1:]] == [1, 1, 1, 1]
+    assert summary[1:] == sorted(summary[1:])           # ties ordered by kind, then reason
+    assert sum(n for _, _, n in summary) == count(engine, db.quarantine)
+
+
+def test_quarantine_command_prints_summary(engine, settings, monkeypatch):
+    monkeypatch.setenv("RD_DATABASE_URL", settings.database_url)
+    result = CliRunner().invoke(app, ["quarantine"])
+    assert result.exit_code == 0, result.output
+    assert "summary: String should have at least 10 characters" in result.output
+
+
+def test_quarantine_command_on_empty_database(tmp_path, monkeypatch):
+    monkeypatch.setenv("RD_DATABASE_URL", f"sqlite:///{tmp_path}/empty.db")
+    result = CliRunner().invoke(app, ["quarantine"])
+    assert result.exit_code == 0, result.output
+    assert "quarantine is empty" in result.output
 
 
 def test_one_campaign_can_cover_two_vehicles(engine):
