@@ -57,7 +57,7 @@ data is real and public, from the US National Highway Traffic Safety Administrat
 </picture>
 
 <details>
-<summary>Diagram as text</summary>
+<summary>Same diagram in Mermaid</summary>
 
 ```mermaid
 flowchart LR
@@ -93,7 +93,7 @@ flowchart LR
 </picture>
 
 <details>
-<summary>Diagram as text</summary>
+<summary>Same diagram in Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -128,7 +128,7 @@ flowchart TD
 </picture>
 
 <details>
-<summary>Diagram as text</summary>
+<summary>Same diagram in Mermaid</summary>
 
 ```mermaid
 flowchart LR
@@ -171,7 +171,7 @@ BM25 and trigrams need no GPU or API, are easy to explain, and give embeddings a
 </picture>
 
 <details>
-<summary>Diagram as text</summary>
+<summary>Same diagram in Mermaid</summary>
 
 ```mermaid
 stateDiagram-v2
