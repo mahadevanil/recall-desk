@@ -10,7 +10,7 @@
 [![ci](https://github.com/mahadevanil/recall-desk/actions/workflows/ci.yml/badge.svg)](https://github.com/mahadevanil/recall-desk/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
-![LangGraph](https://img.shields.io/badge/workflow-LangGraph-205eb0)
+![LangGraph](https://img.shields.io/badge/workflow-LangGraph-006eb8)
 ![Data](https://img.shields.io/badge/data-NHTSA%20public-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
